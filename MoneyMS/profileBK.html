@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bKash UI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f7f7f7;
+      color: #333;
+    }
+
+    /* Header */
+    .header {
+      background: #e60073;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      color: #fff;
+    }
+    .header img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+    .header .info h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+    .header .balance {
+      background: #fff;
+      color: #e60073;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 14px;
+      display: inline-block;
+    }
+
+    /* Service Grid */
+    .services {
+      background: #fff;
+      padding: 15px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      text-align: center;
+    }
+    .services div {
+      font-size: 12px;
+      color: #666;
+    }
+    .services div img {
+      width: 40px;
+      margin-bottom: 5px;
+    }
+
+    /* My bKash */
+    .mybkash {
+      margin-top: 10px;
+      background: #fff;
+      padding: 10px;
+      display: flex;
+      justify-content: space-around;
+      font-size: 12px;
+    }
+    .mybkash div {
+      text-align: center;
+    }
+    .mybkash div img {
+      width: 40px;
+      margin-bottom: 5px;
+    }
+
+    /* Banner */
+    .banner {
+      margin: 10px;
+      background: #e60073;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    /* Suggestions */
+    .suggestions {
+      background: #fff;
+      padding: 10px;
+      margin: 10px;
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+    }
+    .suggestions div {
+      flex: 0 0 auto;
+      text-align: center;
+      font-size: 12px;
+    }
+    .suggestions div img {
+      width: 50px;
+      margin-bottom: 5px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #e60073;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 0;
+      color: #fff;
+      font-size: 14px;
+    }
+    .bottom-nav div {
+      text-align: center;
+    }
+    .bottom-nav .scan {
+      background: #fff;
+      color: #e60073;
+      padding: 10px;
+      border-radius: 50%;
+      margin-top: -30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <img src="https://via.placeholder.com/50" alt="Profile">
+    <div class="info">
+      <h3>Sohel Rana</h3>
+      <div class="balance">৳ Tab for Balance</div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <div class="services">
+    <div><img src="https://via.placeholder.com/40"><br>Send Money</div>
+    <div><img src="https://via.placeholder.com/40"><br>Recharge</div>
+    <div><img src="https://via.placeholder.com/40"><br>Cash Out</div>
+    <div><img src="https://via.placeholder.com/40"><br>Make Payment</div>
+    <div><img src="https://via.placeholder.com/40"><br>Add Money</div>
+    <div><img src="https://via.placeholder.com/40"><br>Pay Bill</div>
+    <div><img src="https://via.placeholder.com/40"><br>Tickets</div>
+    <div><img src="https://via.placeholder.com/40"><br>More</div>
+  </div>
+
+  <!-- My bKash -->
+  <div class="mybkash">
+    <div><img src="https://via.placeholder.com/40"><br>Sohel Rana</div>
+    <div><img src="https://via.placeholder.com/40"><br>Akash</div>
+    <div><img src="https://via.placeholder.com/40"><br>Internet</div>
+    <div><img src="https://via.placeholder.com/40"><br>Cash</div>
+  </div>
+
+  <!-- Banner -->
+  <div class="banner">
+    বিল বিকাশ করলেই ৫% ক্যাশব্যাক
+  </div>
+
+  <!-- Suggestions -->
+  <div class="suggestions">
+    <div><img src="https://via.placeholder.com/50"><br>VISA</div>
+    <div><img src="https://via.placeholder.com/50"><br>BTCL</div>
+    <div><img src="https://via.placeholder.com/50"><br>CoronaBD</div>
+    <div><img src="https://via.placeholder.com/50"><br>Donate</div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div>Home</div>
+    <div class="scan">Scan QR</div>
+    <div>Inbox</div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Device Verification</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #fff;
+      color: #24292f;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    .container {
+      max-width: 400px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .card {
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 20px;
+      text-align: left;
+    }
+    .icon {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+    .card h2 {
+      font-size: 18px;
+      margin: 0 0 10px;
+    }
+    .card p {
+      font-size: 14px;
+      margin: 8px 0 16px;
+      color: #57606a;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      background: #2da44e;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2c974b;
+    }
+    .help {
+      margin-top: 20px;
+      text-align: left;
+      font-size: 14px;
+    }
+    .help a {
+      color: #0969da;
+      text-decoration: none;
+    }
+    .help a:hover {
+      text-decoration: underline;
+    }
+    .footer {
+      margin-top: 40px;
+      font-size: 13px;
+      color: #57606a;
+    }
+    .footer a {
+      color: #57606a;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Device verification</h1>
+    <div class="card">
+      <div class="icon">✉️</div>
+      <h2>Email</h2>
+      <p>
+        We just sent your authentication code via email to <br>
+        <b>r*********@gmail.com</b>. The code will expire at 2:26AM +04.
+      </p>
+      <label for="code">Device Verification Code</label>
+      <input type="text" id="code" placeholder="XXXXXX">
+      <button>Verify</button>
+    </div>
+
+    <div class="help">
+      <p><strong>Having trouble verifying via email?</strong></p>
+      <ul>
+        <li><a href="#">Re-send the authentication code</a></li>
+        <li><a href="#">Try GitHub Mobile for simplified device verification</a></li>
+      </ul>
+      <p>
+        If you'd like to require verification on every sign in, consider enabling 
+        <a href="#">two-factor authentication</a> on your account.
+      </p>
+    </div>
+
+    <div class="footer">
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+      <a href="#">Docs</a>
+      <a href="#">Contact GitHub Support</a>
+      <a href="#">Manage cookies</a>
+      <a href="#">Do not share my personal information</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transfer Receipt</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f8f8;
+      margin: 0;
+      padding: 20px;
+    }
+    .receipt {
+      max-width: 420px;
+      margin: auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+    .header {
+      padding: 15px 20px;
+      border-bottom: 1px solid #e6e6e6;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 16px;
+      color: #2d7a36;
+      display: flex;
+      align-items: center;
+    }
+    .header h2::before {
+      content: "✔";
+      color: #2d7a36;
+      margin-right: 6px;
+      font-weight: bold;
+    }
+    .subtext {
+      font-size: 14px;
+      color: #555;
+      margin-top: 5px;
+    }
+    .section {
+      padding: 15px 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .section h3 {
+      font-size: 14px;
+      margin: 0 0 10px;
+      color: #333;
+    }
+    .send-again {
+      float: right;
+      color: #2d7a36;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .recipient {
+      display: flex;
+      align-items: center;
+    }
+    .recipient img {
+      height: 35px;
+      margin-right: 10px;
+    }
+    .recipient-details {
+      font-size: 14px;
+    }
+    .recipient-details strong {
+      display: block;
+      color: #333;
+    }
+    .amount-details p, 
+    .transfer-details p {
+      margin: 6px 0;
+      font-size: 14px;
+      color: #444;
+      display: flex;
+      justify-content: space-between;
+    }
+    .amount-details p.total {
+      font-weight: bold;
+      font-size: 15px;
+      color: #000;
+      margin-top: 10px;
+    }
+    .footer {
+      text-align: center;
+      padding: 20px;
+    }
+    .btn {
+      display: block;
+      width: 90%;
+      margin: auto;
+      padding: 12px;
+      text-align: center;
+      background: #a7d8a8;
+      color: #0b3d0b;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+    .help {
+      font-size: 14px;
+      color: #2d7a36;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="receipt">
+
+    <div class="header">
+      <h2>Transfer was successful</h2>
+      <p class="subtext">RAZAUL MUNIR has now received your transfer.</p>
+    </div>
+
+    <div class="section">
+      <h3>Recipient <span class="send-again">SEND AGAIN</span></h3>
+      <div class="recipient">
+        <img src="https://seeklogo.com/images/B/bkash-logo-2F8C6208B6-seeklogo.com.png" alt="bKash">
+        <div class="recipient-details">
+          <strong>RAZAUL MUNIR</strong>
+          <span>+880 1625 231144 (bKash)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section amount-details">
+      <h3>Amount</h3>
+      <p><span>Visa …9106</span><span>AED 150.00</span></p>
+      <p><span>Transfer fee</span><span>AED 0.00</span></p>
+      <p><span>Bonus credit</span><span>AED 25.00</span></p>
+      <p><span>Transfer amount</span><span>AED 175.00</span></p>
+      <p class="total"><span>Total to recipient</span><span>BDT 5,783.75</span></p>
+    </div>
+
+    <div class="section transfer-details">
+      <h3>Transfer Details</h3>
+      <p><span>Sent</span><span>September 27, 2025 1:40 AM</span></p>
+      <p><span>Received</span><span>September 27, 2025 3:41 AM GMT+6</span></p>
+      <p><span>Transfer ID</span><span>2091209630477718132</span></p>
+    </div>
+
+    <div class="footer">
+      <a href="#" class="btn">DOWNLOAD RECEIPT</a>
+      <a href="#" class="help">GET HELP</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

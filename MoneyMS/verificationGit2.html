@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Device Verification</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #24292f;
+      --muted-text: #57606a;
+      --border-color: #d0d7de;
+      --btn-bg: #2da44e;
+      --btn-bg-hover: #2c974b;
+      --link-color: #0969da;
+    }
+
+    body.dark {
+      --bg-color: #0d1117;
+      --text-color: #c9d1d9;
+      --muted-text: #8b949e;
+      --border-color: #30363d;
+      --btn-bg: #238636;
+      --btn-bg-hover: #2ea043;
+      --link-color: #58a6ff;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 20px;
+      text-align: left;
+      background: var(--bg-color);
+      transition: background 0.3s, border 0.3s;
+    }
+
+    .icon {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin: 0 0 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      margin: 8px 0 16px;
+      color: var(--muted-text);
+    }
+
+    label {
+      font-size: 14px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      margin-bottom: 15px;
+      box-sizing: border-box;
+      background: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      background: var(--btn-bg);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: var(--btn-bg-hover);
+    }
+
+    .toggle-btn {
+      margin-top: 15px;
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .toggle-btn:hover {
+      background: var(--border-color);
+    }
+
+    .help {
+      margin-top: 20px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .help a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    .help a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-size: 13px;
+      color: var(--muted-text);
+    }
+
+    .footer a {
+      color: var(--muted-text);
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Device verification</h1>
+    <div class="card">
+      <div class="icon">✉️</div>
+      <h2>Email</h2>
+      <p>
+        We just sent your authentication code via email to <br>
+        <b>r*********@gmail.com</b>. The code will expire at 2:26AM +04.
+      </p>
+      <label for="code">Device Verification Code</label>
+      <input type="text" id="code" placeholder="XXXXXX">
+      <button>Verify</button>
+      <button class="toggle-btn" id="theme-toggle">🌙 Toggle Dark Mode</button>
+    </div>
+
+    <div class="help">
+      <p><strong>Having trouble verifying via email?</strong></p>
+      <ul>
+        <li><a href="#">Re-send the authentication code</a></li>
+        <li><a href="#">Try GitHub Mobile for simplified device verification</a></li>
+      </ul>
+      <p>
+        If you'd like to require verification on every sign in, consider enabling 
+        <a href="#">two-factor authentication</a> on your account.
+      </p>
+    </div>
+
+    <div class="footer">
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+      <a href="#">Docs</a>
+      <a href="#">Contact GitHub Support</a>
+      <a href="#">Manage cookies</a>
+      <a href="#">Do not share my personal information</a>
+    </div>
+  </div>
+
+  <script>
+    const body = document.body;
+    const toggleBtn = document.getElementById("theme-toggle");
+
+    // Load saved theme
+    if (localStorage.getItem("theme") === "dark") {
+      body.classList.add("dark");
+      toggleBtn.textContent = "☀️ Toggle Light Mode";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      body.classList.toggle("dark");
+
+      if (body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+        toggleBtn.textContent = "☀️ Toggle Light Mode";
+      } else {
+        localStorage.setItem("theme", "light");
+        toggleBtn.textContent = "🌙 Toggle Dark Mode";
+      }
+    });
+  </script>
+</body>
+</html>

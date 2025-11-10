@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Money Manager</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --income: #4cc9f0;
+            --expense: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #4bb543;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .card h3 {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .card .amount {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .balance .amount {
+            color: var(--primary);
+        }
+        
+        .income .amount {
+            color: var(--success);
+        }
+        
+        .expenses .amount {
+            color: var(--expense);
+        }
+        
+        .transaction-form {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #3a56d4;
+        }
+        
+        .transaction-history {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .filter-btn {
+            background: #e9ecef;
+            color: var(--dark);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .transaction-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+        
+        .transaction-info {
+            flex: 1;
+        }
+        
+        .transaction-title {
+            font-weight: 500;
+        }
+        
+        .transaction-category {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 3px;
+        }
+        
+        .transaction-amount {
+            font-weight: 500;
+        }
+        
+        .income-amount {
+            color: var(--success);
+        }
+        
+        .expense-amount {
+            color: var(--expense);
+        }
+        
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            margin-left: 10px;
+            padding: 5px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+        }
+        
+        @media (max-width: 600px) {
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Simple Money Manager</h1>
+            <p>Track your income and expenses easily</p>
+        </header>
+        
+        <div class="summary-cards">
+            <div class="card balance">
+                <h3>Current Balance</h3>
+                <div class="amount" id="balance-amount">$0.00</div>
+            </div>
+            <div class="card income">
+                <h3>Total Income</h3>
+                <div class="amount" id="income-amount">$0.00</div>
+            </div>
+            <div class="card expenses">
+                <h3>Total Expenses</h3>
+                <div class="amount" id="expenses-amount">$0.00</div>
+            </div>
+        </div>
+        
+        <div class="transaction-form">
+            <h2>Add New Transaction</h2>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" placeholder="Enter description" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Reserve">Reserve</option>
+                        <option value="Chnge">Change</option>
+                        <option value="AwirBazar">Awir Bazar</option>
+                        <option value="SewaBill">Sewa Bill</option>
+                        <option value="Rent">Rent</option>
+                        <option value="BankCheckShop">Bank Check Shop</option>
+                        <option value="BankCheckFlat">Bank Check Flat02</option>
+                        <option value="Renew">Renew</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Type</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="income-type" name="type" value="income" checked>
+                            <label for="income-type">Income</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="expense-type" name="type" value="expense">
+                            <label for="expense-type">Expense</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit">Add Transaction</button>
+            </form>
+        </div>
+        
+        <div class="transaction-history">
+            <h2>Transaction History</h2>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="income">Income</button>
+                <button class="filter-btn" data-filter="expense">Expenses</button>
+            </div>
+            
+            <div class="transaction-list" id="transaction-list">
+                <div class="empty-state">No transactions yet. Add your first transaction above.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const transactionForm = document.getElementById('transaction-form');
+        const transactionList = document.getElementById('transaction-list');
+        const balanceAmount = document.getElementById('balance-amount');
+        const incomeAmount = document.getElementById('income-amount');
+        const expensesAmount = document.getElementById('expenses-amount');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        
+        // State
+        let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+        let currentFilter = 'all';
+        
+        // Initialize the app
+        function init() {
+            updateSummary();
+            renderTransactions();
+            setupEventListeners();
+        }
+        
+        // Set up event listeners
+        function setupEventListeners() {
+            transactionForm.addEventListener('submit', addTransaction);
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active filter button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Set current filter and re-render
+                    currentFilter = button.dataset.filter;
+                    renderTransactions();
+                });
+            });
+        }
+        
+        // Add a new transaction
+        function addTransaction(e) {
+            e.preventDefault();
+            
+            const description = document.getElementById('description').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const category = document.getElementById('category').value;
+            const type = document.querySelector('input[name="type"]:checked').value;
+            
+            if (!description || !amount || !category) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const transaction = {
+                id: Date.now(),
+                description,
+                amount,
+                category,
+                type,
+                date: new Date().toISOString()
+            };
+            
+            transactions.push(transaction);
+            saveTransactions();
+            updateSummary();
+            renderTransactions();
+            
+            // Reset form
+            transactionForm.reset();
+            document.getElementById('income-type').checked = true;
+        }
+        
+        // Delete a transaction
+        function deleteTransaction(id) {
+            transactions = transactions.filter(transaction => transaction.id !== id);
+            saveTransactions();
+            updateSummary();
+            renderTransactions();
+        }
+        
+        // Update the summary cards
+        function updateSummary() {
+            const income = transactions
+                .filter(t => t.type === 'income')
+                .reduce((sum, t) => sum + t.amount, 0);
+                
+            const expenses = transactions
+                .filter(t => t.type === 'expense')
+                .reduce((sum, t) => sum + t.amount, 0);
+                
+            const balance = income - expenses;
+            
+            balanceAmount.textContent = formatCurrency(balance);
+            incomeAmount.textContent = formatCurrency(income);
+            expensesAmount.textContent = formatCurrency(expenses);
+        }
+        
+        // Render transactions based on current filter
+        function renderTransactions() {
+            // Filter transactions
+            let filteredTransactions = transactions;
+            if (currentFilter === 'income') {
+                filteredTransactions = transactions.filter(t => t.type === 'income');
+            } else if (currentFilter === 'expense') {
+                filteredTransactions = transactions.filter(t => t.type === 'expense');
+            }
+            
+            // Sort by date (newest first)
+            filteredTransactions.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            // Render transactions
+            if (filteredTransactions.length === 0) {
+                transactionList.innerHTML = '<div class="empty-state">No transactions found.</div>';
+                return;
+            }
+            
+            transactionList.innerHTML = filteredTransactions.map(transaction => `
+                <div class="transaction-item">
+                    <div class="transaction-info">
+                        <div class="transaction-title">${transaction.description}</div>
+                        <div class="transaction-category">${transaction.category} • ${formatDate(transaction.date)}</div>
+                    </div>
+                    <div class="transaction-amount ${transaction.type}-amount">
+                        ${transaction.type === 'income' ? '+' : '-'}${formatCurrency(transaction.amount)}
+                    </div>
+                    <button class="delete-btn" onclick="deleteTransaction(${transaction.id})">×</button>
+                </div>
+            `).join('');
+        }
+        
+        // Save transactions to localStorage
+        function saveTransactions() {
+            localStorage.setItem('transactions', JSON.stringify(transactions));
+        }
+        
+        // Format currency
+        function formatCurrency(amount) {
+            return '$' + amount.toFixed(2);
+        }
+        
+        // Format date
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options); 
+        }
+        
+        // Initialize the app when the page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
